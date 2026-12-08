@@ -162,7 +162,8 @@ try {
         await f.press('#alicuota', 'Tab');
       } else {
         const fijada = await f.inputValue('#alicuota');
-        if (Number(fijada) !== Number(j.alicuota)) throw new Error(`SIFERE fijó la alícuota en ${fijada} (no editable), config.json dice ${j.alicuota}`);
+        // the locked field uses a decimal comma ("0,00")
+        if (Number(fijada.replace(',', '.')) !== Number(j.alicuota)) throw new Error(`SIFERE fijó la alícuota en ${fijada} (no editable), config.json dice ${j.alicuota}`);
         console.log(`  alícuota ${fijada} (fijada por SIFERE)`);
       }
       await Promise.all([f.waitForNavigation(), f.click('#enviar_actualizacion')]);
